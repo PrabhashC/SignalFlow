@@ -1,0 +1,34 @@
+{
+  "acquisition_days": 365,
+  "approved_change": "_generate_leads: randint(0,29) -> randint(0,364)",
+  "bundle_digest": "bc90a33ba375bb58ccc1c97360d47461730759957f92286858be0c903b7fc504",
+  "bundle_id": "signalflow-leadforge-derived-v1-intermediate-365d",
+  "calendar_original_source": "def _generate_leads(\n    n: int,\n    contacts: list[ContactRow],\n    narrative: NarrativeSpec,\n    bias: dict[str, float],\n    rng: random.Random,\n) -> tuple[list[LeadRow], dict[str, dict[str, float]]]:\n    channels, channel_weights = _channel_weights(narrative)\n    rep_ids = [make_id(ID_PREFIXES[\"rep\"], i) for i in range(1, _N_REPS + 1)]\n\n    rows: list[LeadRow] = []\n    latents: dict[str, dict[str, float]] = {}\n\n    for i in range(1, n + 1):\n        lead_id = make_id(ID_PREFIXES[\"lead\"], i)\n        contact = rng.choice(contacts)\n\n        lead_source = rng.choices(channels, weights=channel_weights, k=1)[0]\n        days_offset = rng.randint(0, 29)\n        lead_created_at = (_WORLD_BASE_DATE + timedelta(days=days_offset)).isoformat()\n        owner_rep_id = rng.choice(rep_ids)\n\n        rows.append(\n            LeadRow(\n                lead_id=lead_id,\n                contact_id=contact.contact_id,\n                account_id=contact.account_id,\n                lead_created_at=lead_created_at,\n                lead_source=lead_source,\n                first_touch_channel=lead_source,\n                current_stage=\"mql\",\n                owner_rep_id=owner_rep_id,\n                is_sql=False,\n                converted_within_90_days=False,\n                conversion_timestamp=None,\n            )\n        )\n        latents[lead_id] = {\n            \"latent_sales_friction\": _sample_latent(\n                rng, 0.50 + bias.get(\"latent_sales_friction\", 0.0)\n            ),\n        }\n\n    return rows, latents\n",
+  "calendar_patched_source": "def _generate_leads(\n    n: int,\n    contacts: list[ContactRow],\n    narrative: NarrativeSpec,\n    bias: dict[str, float],\n    rng: random.Random,\n) -> tuple[list[LeadRow], dict[str, dict[str, float]]]:\n    channels, channel_weights = _channel_weights(narrative)\n    rep_ids = [make_id(ID_PREFIXES[\"rep\"], i) for i in range(1, _N_REPS + 1)]\n\n    rows: list[LeadRow] = []\n    latents: dict[str, dict[str, float]] = {}\n\n    for i in range(1, n + 1):\n        lead_id = make_id(ID_PREFIXES[\"lead\"], i)\n        contact = rng.choice(contacts)\n\n        lead_source = rng.choices(channels, weights=channel_weights, k=1)[0]\n        days_offset = rng.randint(0, 364)\n        lead_created_at = (_WORLD_BASE_DATE + timedelta(days=days_offset)).isoformat()\n        owner_rep_id = rng.choice(rep_ids)\n\n        rows.append(\n            LeadRow(\n                lead_id=lead_id,\n                contact_id=contact.contact_id,\n                account_id=contact.account_id,\n                lead_created_at=lead_created_at,\n                lead_source=lead_source,\n                first_touch_channel=lead_source,\n                current_stage=\"mql\",\n                owner_rep_id=owner_rep_id,\n                is_sql=False,\n                converted_within_90_days=False,\n                conversion_timestamp=None,\n            )\n        )\n        latents[lead_id] = {\n            \"latent_sales_friction\": _sample_latent(\n                rng, 0.50 + bias.get(\"latent_sales_friction\", 0.0)\n            ),\n        }\n\n    return rows, latents\n",
+  "dataset_origin": "LeadForge-derived simulation; not the unchanged published benchmark",
+  "difficulty": "intermediate",
+  "file_hashes": {
+    "LICENSE": "7f38de13f955160e15be6a04b74d0eb1eba2a44f8ab7d19aeb0d2eb5163e47aa",
+    "labels.parquet": "e0c1ccf7d62954dd52b6576394a2565f545e14b7aeabee097231f06399f07a37",
+    "tables/accounts.parquet": "25f9f5a6e6496bf739eaa92330c284e9bcafc54e0cf4a3690675bf32498a1956",
+    "tables/contacts.parquet": "21a8750a9605f5ea0b93e2678e80ec955b0e1d4460e6cc15ce83a83d68bff86e",
+    "tables/leads.parquet": "c2a3b8dbb44b65db7ee360453d69d4ae2644ebac5b2c83f7401eadfc84e03d28",
+    "tables/sales_activities.parquet": "4b5e954710cae954644a95aaaa2d3f0edee1460addeaf4eda4e5929166e825c0",
+    "tables/sessions.parquet": "96104910f8813f8f110fa85af498044e9c1a6df50abfe6098e7e2972ca8edfd3",
+    "tables/touches.parquet": "4e59e45c437bf2cb253d3808f2c82dacc2f15edd5e8a3d567366bc8cba8d3b67"
+  },
+  "generator_package": "leadforge==1.0.0",
+  "label_window_days": 90,
+  "original_function_sha256": "51e09f059defcf7465f61cb5498fd4e2b92f10f5f6438de70e210c0449c96d73",
+  "patched_function_sha256": "ec5ef486435d40d41fca0b48c507daf4e48ee9d4d7f880cb44a051133c3738f1",
+  "post_cutoff_events_removed": {
+    "sales_activities": 0,
+    "sessions": 0,
+    "touches": 0
+  },
+  "protocol_sha256": "c9a7238501d277dc74d4462b454f1dc010475f79b0e3793cac491867bcfafed3",
+  "seed": 42,
+  "snapshot_day": 30,
+  "source_label_task": "converted_within_90_days",
+  "status_at_day30_available": false
+}

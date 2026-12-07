@@ -1,0 +1,62 @@
+{
+  "architecture": "arm64",
+  "completed_events_per_second_including_ingestion_replay_recovery": 71.69846495681253,
+  "completion_latency_seconds": {
+    "mean": 0.33486925,
+    "p50": 0.3365705,
+    "p95": 0.47326345000000003
+  },
+  "cost_exclusions": [
+    "compute",
+    "storage",
+    "engineering labor"
+  ],
+  "duplicate_submissions": 40,
+  "elapsed_seconds": 0.5578919998370111,
+  "evidence": "synthetic_local_engineering_benchmark",
+  "ingestion_and_replay_seconds": 0.14114125026389956,
+  "initial_permanent_failures": 1,
+  "initial_processing_seconds": 0.40179454162716866,
+  "limitations": [
+    "small synthetic sample",
+    "single machine",
+    "no real CRM network",
+    "threaded services, not separate worker processes",
+    "not a production SLA"
+  ],
+  "logical_cpus": 10,
+  "logical_duplicate_crm_records": 0,
+  "logical_duplicate_events": 0,
+  "measured_at": "2026-11-18T18:21:51.464640+00:00",
+  "metrics": {
+    "action_attempts": 125,
+    "actions": 120,
+    "actions_by_status": {
+      "succeeded": 120
+    },
+    "contacts": 20,
+    "duplicate_submissions": 40,
+    "events": 40,
+    "evidence": "synthetic_demo",
+    "mean_completed_latency_seconds": 0.33486925,
+    "mock_receipts": 120,
+    "mock_records": 80,
+    "organizations": 20,
+    "workflows_by_status": {
+      "completed": 40
+    }
+  },
+  "operator_recovery_seconds": 0.0097718327306211,
+  "operator_retry_requests": 1,
+  "os": "Darwin",
+  "postgres_version": "16.2",
+  "provider_cost_per_processed_record_usd": 0,
+  "provider_cost_usd": 0,
+  "rules_digest": "884369f801bc6de4a3d680b8411abcdd75434b321bc6899c9d8fa260384aa142",
+  "runtime": "3.12.16",
+  "successful_final_workflows": 40,
+  "transport": "FastAPI TestClient in-process; worker service calls in threads",
+  "unique_events": 40,
+  "workers": 4,
+  "workflow_completion_rate": 1.0
+}

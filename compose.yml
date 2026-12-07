@@ -1,0 +1,57 @@
+services:
+  db:
+    image: postgres:16.6
+    environment:
+      POSTGRES_USER: gtm
+      POSTGRES_PASSWORD: gtm_local_demo
+      POSTGRES_DB: gtm
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gtm -d gtm"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  migrate:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://gtm:gtm_local_demo@db:5432/gtm
+    command: ["uv", "run", "--frozen", "alembic", "upgrade", "head"]
+    depends_on:
+      db:
+        condition: service_healthy
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://gtm:gtm_local_demo@db:5432/gtm
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+  worker:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://gtm:gtm_local_demo@db:5432/gtm
+    command: ["uv", "run", "--frozen", "python", "-m", "gtm_engine.worker"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+  ui:
+    build: .
+    profiles: ["ui"]
+    environment:
+      API_BASE_URL: http://api:8000
+      DEV_API_KEY: local-demo-only
+    command: ["uv", "run", "--frozen", "streamlit", "run", "ui/app.py", "--server.address", "0.0.0.0", "--server.port", "8501", "--browser.gatherUsageStats", "false"]
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      api:
+        condition: service_started
+      worker:
+        condition: service_started
+volumes:
+  postgres_data:

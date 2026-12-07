@@ -1,0 +1,177 @@
+{
+  "account_overlap_test_with": {
+    "train": 565,
+    "validation": 213
+  },
+  "bundle_digest": "bc90a33ba375bb58ccc1c97360d47461730759957f92286858be0c903b7fc504",
+  "cohorts": [
+    {
+      "accounts": 46,
+      "captured_difference": -2,
+      "cohort": "2024-09",
+      "eligible": 49,
+      "model_K": 10,
+      "model_positive_labels_captured": 1,
+      "model_precision_at_K": 0.1,
+      "observed_result": "loses",
+      "positive_labels": 11,
+      "precision_difference": -0.19999999999999998,
+      "precision_difference_95pct_account_cluster_interval": [
+        -0.4786796536796537,
+        0.00916125541125535
+      ],
+      "rules_K": 10,
+      "rules_positive_labels_captured": 3,
+      "rules_precision_at_K": 0.3,
+      "uncertainty_method": "paired account-cluster bootstrap, conditional on frozen queues; no model refit"
+    },
+    {
+      "accounts": 361,
+      "captured_difference": 1,
+      "cohort": "2024-10",
+      "eligible": 432,
+      "model_K": 87,
+      "model_positive_labels_captured": 23,
+      "model_precision_at_K": 0.26436781609195403,
+      "observed_result": "wins",
+      "positive_labels": 88,
+      "precision_difference": 0.011494252873563204,
+      "precision_difference_95pct_account_cluster_interval": [
+        -0.09519374416433236,
+        0.12297523228324808
+      ],
+      "rules_K": 87,
+      "rules_positive_labels_captured": 22,
+      "rules_precision_at_K": 0.25287356321839083,
+      "uncertainty_method": "paired account-cluster bootstrap, conditional on frozen queues; no model refit"
+    },
+    {
+      "accounts": 373,
+      "captured_difference": 3,
+      "cohort": "2024-11",
+      "eligible": 450,
+      "model_K": 90,
+      "model_positive_labels_captured": 24,
+      "model_precision_at_K": 0.26666666666666666,
+      "observed_result": "wins",
+      "positive_labels": 102,
+      "precision_difference": 0.033333333333333326,
+      "precision_difference_95pct_account_cluster_interval": [
+        -0.06951118495494045,
+        0.13482427403985464
+      ],
+      "rules_K": 90,
+      "rules_positive_labels_captured": 21,
+      "rules_precision_at_K": 0.23333333333333334,
+      "uncertainty_method": "paired account-cluster bootstrap, conditional on frozen queues; no model refit"
+    },
+    {
+      "accounts": 330,
+      "captured_difference": 0,
+      "cohort": "2024-12",
+      "eligible": 396,
+      "model_K": 80,
+      "model_positive_labels_captured": 24,
+      "model_precision_at_K": 0.3,
+      "observed_result": "ties",
+      "positive_labels": 93,
+      "precision_difference": 0.0,
+      "precision_difference_95pct_account_cluster_interval": [
+        -0.12342393093335728,
+        0.13076954148010475
+      ],
+      "rules_K": 80,
+      "rules_positive_labels_captured": 24,
+      "rules_precision_at_K": 0.3,
+      "uncertainty_method": "paired account-cluster bootstrap, conditional on frozen queues; no model refit"
+    }
+  ],
+  "cutoff_checks": {
+    "events_excluded": {
+      "sales_activities": 0,
+      "sessions": 0,
+      "touches": 0
+    },
+    "feature_allowlist": [
+      "industry",
+      "region",
+      "employee_band",
+      "estimated_revenue_band",
+      "process_maturity_band",
+      "role_function",
+      "seniority",
+      "buyer_role",
+      "lead_source",
+      "touches_30",
+      "inbound_touches_30",
+      "sessions_30",
+      "pricing_views_30",
+      "demo_views_30",
+      "activities_30",
+      "days_since_last_touch_30"
+    ],
+    "identity_issues": 0,
+    "snapshot_day": 30
+  },
+  "eligibility_note": "Cannot reliably exclude already-closed leads; ranks the 90-day label, not future-only conversion after day 30",
+  "embargoed_rows": 1676,
+  "evidence": "simulated ranking and workflow evidence; no real conversion lift",
+  "limitations": [
+    "one derived seed/tier",
+    "no prospective pilot",
+    "shared accounts across dates; clustered interval and unseen-account sensitivity reported",
+    "conditional sampling interval excludes training/generator uncertainty",
+    "score is not a calibrated conversion probability"
+  ],
+  "model_version": "f91ac8d1149b6c5470ac9e869edae3e4612d70e7ce7a6ebca6e59c58ef95f5dc",
+  "overall": {
+    "accounts": 808,
+    "captured_difference": 2,
+    "eligible": 1327,
+    "model_K": 267,
+    "model_positive_labels_captured": 72,
+    "model_precision_at_K": 0.2696629213483146,
+    "observed_result": "wins",
+    "positive_labels": 294,
+    "precision_difference": 0.0074906367041198685,
+    "precision_difference_95pct_account_cluster_interval": [
+      -0.05031787265187775,
+      0.06732239202758326
+    ],
+    "rules_K": 267,
+    "rules_positive_labels_captured": 70,
+    "rules_precision_at_K": 0.26217228464419473,
+    "uncertainty_method": "paired account-cluster bootstrap, conditional on frozen queues; no model refit"
+  },
+  "run_id": "135f4f107c7e0bcfb418795cfd2aa853c433eb2703fdfaa6fe74b1d2ace25cac",
+  "split_counts": {
+    "test": 1327,
+    "train": 1617,
+    "validation": 380
+  },
+  "status_at_day30_available": false,
+  "task": "ranking the published 90-day conversion label in a LeadForge-derived simulation",
+  "test_first_score_at": "2024-10-27T00:00:00+00:00",
+  "train_labels_mature_at": "2024-07-28T00:00:00+00:00",
+  "unseen_account_sensitivity": {
+    "accounts": 185,
+    "captured_difference": 4,
+    "eligible": 296,
+    "model_K": 61,
+    "model_positive_labels_captured": 22,
+    "model_precision_at_K": 0.36065573770491804,
+    "observed_result": "wins",
+    "positive_labels": 68,
+    "precision_difference": 0.0655737704918033,
+    "precision_difference_95pct_account_cluster_interval": [
+      -0.05979006944683189,
+      0.19471484474411874
+    ],
+    "rules_K": 61,
+    "rules_positive_labels_captured": 18,
+    "rules_precision_at_K": 0.29508196721311475,
+    "uncertainty_method": "paired account-cluster bootstrap, conditional on frozen queues; no model refit"
+  },
+  "validation_first_score_at": "2024-07-29T00:00:00+00:00",
+  "validation_labels_mature_at": "2024-10-26T00:00:00+00:00"
+}

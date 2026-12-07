@@ -1,0 +1,34 @@
+{
+  "version": "leadforge-timing-v1",
+  "generator": "leadforge==1.0.0",
+  "recipe": "b2b_saas_procurement_v1",
+  "difficulty": "intermediate",
+  "horizon_days": 91,
+  "label_window_days": 90,
+  "development": {
+    "seed": 43, "accounts": 1800, "contacts": 5000, "leads": 6000,
+    "first_acquisition_day": 0, "last_acquisition_day": 269
+  },
+  "holdout": {
+    "seed": 44, "accounts": 2400, "contacts": 6500, "leads": 6500,
+    "first_acquisition_day": 365, "last_acquisition_day": 729
+  },
+  "train_creation_days": [0, 119],
+  "validation_creation_days": [210, 269],
+  "scoring_days": [14, 30],
+  "reference_day": 30,
+  "capacities": [0.1, 0.2, 0.3],
+  "primary_capacity": 0.2,
+  "cohort": "lead creation calendar month",
+  "capacity_rounding": "ceil",
+  "tie_break": "source row ascending",
+  "eligibility": "no terminal event at or before cutoff",
+  "label": "closed_won strictly after cutoff and through day 90 inclusive",
+  "selection": "highest pooled validation model precision at primary capacity; earliest day and smallest C break exact ties",
+  "baseline_protocol_sha256": "c9a7238501d277dc74d4462b454f1dc010475f79b0e3793cac491867bcfafed3",
+  "upstream_source_sha256": {
+    "_generate_leads": "51e09f059defcf7465f61cb5498fd4e2b92f10f5f6438de70e210c0449c96d73",
+    "mark_converted": "7eb6e0e7578999353ae38b65998b2b242482e980f6e5a0f7ed4aca5d95e31bcc",
+    "mark_churned": "144e902cc70a129b66675c66da2c83bc6abcac4acefdfa3d8fa6ab7d3e2c819a"
+  }
+}

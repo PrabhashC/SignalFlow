@@ -1,0 +1,390 @@
+{
+  "fixture": {
+    "budget": "20%",
+    "cohort": "2024-12",
+    "dataset": "leadforge-timing-v1-run-01",
+    "dataset_fingerprint": "f312541d0d62858b260a8715ae02c59af589e273506739e54eb45b1780b05fae",
+    "day": 30,
+    "expected_counts": {
+      "delivered_tasks_without_feedback": 0,
+      "feedback_observations": 2,
+      "handoffs": 1,
+      "incomplete_delivered_tasks": 0,
+      "missing_delivery_receipt": 0,
+      "overdue_events": 0,
+      "pending_disposition": 0,
+      "proposals": 2,
+      "queued_handoffs": 1,
+      "retry_events": 1,
+      "review_decisions": 3
+    },
+    "leads_by_model_rank": [
+      "holdout:lead_003477",
+      "holdout:lead_004622",
+      "holdout:lead_006044"
+    ]
+  },
+  "saved_benchmark": {
+    "development_seed": 43,
+    "eligibility": {
+      "closed_lost_between_cutoffs": 415,
+      "closed_won_between_cutoffs": 8,
+      "milestone_4_day_30": 6500,
+      "milestone_5_day_14": 6044,
+      "milestone_5_day_30": 5621
+    },
+    "holdout_seed": 44,
+    "milestone_4_day_30_at_20_percent": {
+      "captured_difference": 20,
+      "model_positive_labels_captured": 396,
+      "model_precision_at_K": 0.30321592649310875,
+      "observed_result": "wins",
+      "precision_difference": 0.015313935681470159,
+      "precision_difference_95pct_account_cluster_interval": [
+        -0.014948275820404646,
+        0.0441809348405488
+      ],
+      "rules_positive_labels_captured": 376,
+      "rules_precision_at_K": 0.2879019908116386,
+      "slots_per_queue": 1306
+    },
+    "milestone_5": {
+      "14": {
+        "at_20_percent": {
+          "captured_difference": 9,
+          "model_positive_labels_captured": 332,
+          "model_precision_at_K": 0.27325102880658436,
+          "observed_result": "wins",
+          "precision_difference": 0.007407407407407418,
+          "precision_difference_95pct_account_cluster_interval": [
+            -0.025180486302290007,
+            0.038149795455345116
+          ],
+          "rules_positive_labels_captured": 323,
+          "rules_precision_at_K": 0.26584362139917694,
+          "slots_per_queue": 1215
+        },
+        "at_equal_monthly_slots": {
+          "captured_difference": 0,
+          "model_positive_labels_captured": 311,
+          "model_precision_at_K": 0.27570921985815605,
+          "observed_result": "ties",
+          "precision_difference": 0.0,
+          "precision_difference_95pct_account_cluster_interval": [
+            -0.03205587320807838,
+            0.03081666855038981
+          ],
+          "rules_positive_labels_captured": 311,
+          "rules_precision_at_K": 0.27570921985815605,
+          "slots_per_queue": 1128
+        }
+      },
+      "30": {
+        "at_20_percent": {
+          "captured_difference": 13,
+          "model_positive_labels_captured": 357,
+          "model_precision_at_K": 0.31648936170212766,
+          "observed_result": "wins",
+          "precision_difference": 0.011524822695035464,
+          "precision_difference_95pct_account_cluster_interval": [
+            -0.019702745912969687,
+            0.04664099688718914
+          ],
+          "rules_positive_labels_captured": 344,
+          "rules_precision_at_K": 0.3049645390070922,
+          "slots_per_queue": 1128
+        },
+        "at_equal_monthly_slots": {
+          "captured_difference": 13,
+          "model_positive_labels_captured": 357,
+          "model_precision_at_K": 0.31648936170212766,
+          "observed_result": "wins",
+          "precision_difference": 0.011524822695035464,
+          "precision_difference_95pct_account_cluster_interval": [
+            -0.019702745912969687,
+            0.04664099688718914
+          ],
+          "rules_positive_labels_captured": 344,
+          "rules_precision_at_K": 0.3049645390070922,
+          "slots_per_queue": 1128
+        }
+      }
+    },
+    "run": 1,
+    "validation_selected_day": 30
+  },
+  "trails": [
+    {
+      "events": [
+        {
+          "actor": "local-demo-operator",
+          "at": "2026-12-07T18:00:28.350733-05:00",
+          "id": 1,
+          "lead_id": "holdout:lead_003477",
+          "reason": "Pinned closed-loop demo review",
+          "replaces": null,
+          "snapshot": "1c11d047e0042dcf98e53d4a19d4f88a35db780afdae4015030c75ab4c297cfb",
+          "type": "review_select"
+        },
+        {
+          "at": "2026-12-07T18:00:28.360861-05:00",
+          "id": 1,
+          "snapshot": "1c11d047e0042dcf98e53d4a19d4f88a35db780afdae4015030c75ab4c297cfb",
+          "type": "proposal_created",
+          "version": "deterministic-nba-v1"
+        },
+        {
+          "actor": "local-demo-operator",
+          "at": "2026-12-07T18:00:28.370650-05:00",
+          "id": 1,
+          "reason": "Pinned closed-loop demo disposition",
+          "revision": 1,
+          "type": "proposal_approve"
+        },
+        {
+          "at": "2026-12-07T18:00:28.406815-05:00",
+          "detail": {
+            "actor": "local-demo-operator",
+            "approval_id": 1,
+            "approved_payload_digest": "608fceca7e5d1fc45325a7e65da5b755563bfa585ec6d4eff5b64b48368d1240",
+            "lead_id": "holdout:lead_003477",
+            "proposal_id": 1,
+            "proposal_version": "deterministic-nba-v1",
+            "ranking_policy": {
+              "budget": "20%",
+              "cohort": "2024-12",
+              "day": 30,
+              "method": "model",
+              "model_version": "9e7d018bc633d750537d9b756894620700c9203eaa3cb0632d94bd1e68466ff2",
+              "rules_version": "fit-engagement-v1",
+              "slots": 5,
+              "tie_break": "source row ascending"
+            },
+            "review_id": 1,
+            "revision": 1,
+            "snapshot_id": "1c11d047e0042dcf98e53d4a19d4f88a35db780afdae4015030c75ab4c297cfb"
+          },
+          "id": 1,
+          "type": "handoff_approval_consumed"
+        },
+        {
+          "at": "2026-12-07T18:00:28.406815-05:00",
+          "detail": {
+            "owner": "demo-alex",
+            "rules_version": "demo-v1"
+          },
+          "id": 2,
+          "type": "handoff_owner_assigned"
+        },
+        {
+          "at": "2026-12-07T18:00:28.406815-05:00",
+          "detail": {
+            "action_key": "approved-proposal:1:1",
+            "due_at": "2026-12-09T23:00:28.414281+00:00"
+          },
+          "id": 3,
+          "type": "handoff_enqueued"
+        },
+        {
+          "at": "2026-12-07T18:00:28.421942-05:00",
+          "detail": {
+            "attempt": 1,
+            "error_code": "crm_transient",
+            "kind": "create_followup_task"
+          },
+          "id": 4,
+          "type": "action_retry"
+        },
+        {
+          "at": "2026-12-07T18:00:28.499339-05:00",
+          "detail": {
+            "attempt": 2,
+            "external_id": "mock-77bbce15-3ced-53f1-86b8-35d59d8fa8dc",
+            "kind": "create_followup_task"
+          },
+          "id": 5,
+          "type": "action_succeeded"
+        },
+        {
+          "at": "2026-12-07T18:00:28.499339-05:00",
+          "detail": {},
+          "id": 6,
+          "type": "completed"
+        },
+        {
+          "at": "2026-12-07T18:00:28.509623-05:00",
+          "detail": {
+            "actor": "local-demo-operator"
+          },
+          "id": 7,
+          "type": "handoff_duplicate_prevented"
+        },
+        {
+          "at": "2026-12-07T18:00:28.528596-05:00",
+          "detail": {
+            "actor": "local-demo-operator",
+            "reason": "Mock review completed"
+          },
+          "id": 8,
+          "type": "handoff_task_completed"
+        }
+      ],
+      "feedback": [
+        {
+          "actor": "local-demo-operator",
+          "note": "Contact details still need verification.",
+          "observed_at": "2026-12-07T18:00:28.499339-05:00",
+          "outcome": "needs_changes",
+          "proposal_id": 1,
+          "recorded_at": "2026-12-07T18:00:28.521948-05:00",
+          "request_id": "d223491f-af06-46ce-98e6-b3c835916751"
+        },
+        {
+          "actor": "local-demo-operator",
+          "note": "Cited engagement clarified the review.",
+          "observed_at": "2026-12-07T18:00:28.512643-05:00",
+          "outcome": "useful",
+          "proposal_id": 1,
+          "recorded_at": "2026-12-07T18:00:28.513991-05:00",
+          "request_id": "845930ce-8a94-4766-a051-a1a44a274c46"
+        }
+      ],
+      "lead_id": "holdout:lead_003477",
+      "proposal_id": 1,
+      "recommendation_version": "deterministic-nba-v1",
+      "review_id": 1,
+      "snapshot_id": "1c11d047e0042dcf98e53d4a19d4f88a35db780afdae4015030c75ab4c297cfb",
+      "workflow_id": "0f138185-f875-4485-a978-d8177c2805c7"
+    },
+    {
+      "events": [
+        {
+          "actor": "local-demo-operator",
+          "at": "2026-12-07T18:00:28.379677-05:00",
+          "id": 2,
+          "lead_id": "holdout:lead_004622",
+          "reason": "Pinned closed-loop demo review",
+          "replaces": null,
+          "snapshot": "2c4cb05c21ff1d4b548c1d99b77a5e18a6b076ff1a6f432dd2cbc68010a4c10e",
+          "type": "review_select"
+        },
+        {
+          "at": "2026-12-07T18:00:28.387670-05:00",
+          "id": 2,
+          "snapshot": "2c4cb05c21ff1d4b548c1d99b77a5e18a6b076ff1a6f432dd2cbc68010a4c10e",
+          "type": "proposal_created",
+          "version": "deterministic-nba-v1"
+        },
+        {
+          "actor": "local-demo-operator",
+          "at": "2026-12-07T18:00:28.395986-05:00",
+          "id": 2,
+          "reason": "Pinned closed-loop demo disposition",
+          "revision": 1,
+          "type": "proposal_reject"
+        },
+        {
+          "actor": "local-demo-operator",
+          "at": "2026-12-07T18:00:28.404931-05:00",
+          "id": 3,
+          "lead_id": "holdout:lead_006044",
+          "reason": "Pinned closed-loop demo review",
+          "replaces": 2,
+          "snapshot": "b7bf14437489c915ed9522ae6d1462ca468b08b6215732883ff76aa1bdeaa37d",
+          "type": "review_override"
+        }
+      ],
+      "feedback": [],
+      "lead_id": "holdout:lead_004622",
+      "proposal_id": 2,
+      "recommendation_version": "deterministic-nba-v1",
+      "review_id": 2,
+      "snapshot_id": "2c4cb05c21ff1d4b548c1d99b77a5e18a6b076ff1a6f432dd2cbc68010a4c10e",
+      "workflow_id": null
+    }
+  ],
+  "workflow": {
+    "approval_to_receipt_seconds": {
+      "handoffs": 1,
+      "median": 0.128689,
+      "observed": 1
+    },
+    "counts": {
+      "delivered_tasks_without_feedback": 0,
+      "feedback_observations": 2,
+      "handoffs": 1,
+      "incomplete_delivered_tasks": 0,
+      "missing_delivery_receipt": 0,
+      "overdue_events": 0,
+      "pending_disposition": 0,
+      "proposals": 2,
+      "queued_handoffs": 1,
+      "retry_events": 1,
+      "review_decisions": 3
+    },
+    "evidence": "Local operator and mock CRM activity",
+    "rates": {
+      "approval": {
+        "denominator": 2,
+        "numerator": 1
+      },
+      "completion": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "delivery": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "duplicate_prevention": {
+        "denominator": 2,
+        "numerator": 1
+      },
+      "override": {
+        "denominator": 3,
+        "numerator": 1
+      },
+      "retry": {
+        "denominator": 1,
+        "numerator": 1
+      }
+    },
+    "source_ids": {
+      "disposition_ids": [
+        1,
+        2
+      ],
+      "feedback_ids": [
+        "845930ce-8a94-4766-a051-a1a44a274c46",
+        "d223491f-af06-46ce-98e6-b3c835916751"
+      ],
+      "handoff_workflow_ids": [
+        "0f138185-f875-4485-a978-d8177c2805c7"
+      ],
+      "proposal_ids": [
+        1,
+        2
+      ],
+      "review_ids": [
+        1,
+        2,
+        3
+      ],
+      "workflow_audit_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "window": {
+      "from": "2026-11-30T23:00:28.530876+00:00",
+      "through": "2026-12-07T23:00:28.530876+00:00",
+      "timezone": "UTC"
+    }
+  }
+}

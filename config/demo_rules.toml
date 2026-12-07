@@ -1,0 +1,4 @@
+version = "demo-v1"
+supported_countries = ["US", "CA"]
+capabilities = ["industrial automation", "consulting", "logistics", "manufacturing"]
+owners = ["demo-alex", "demo-sam"]

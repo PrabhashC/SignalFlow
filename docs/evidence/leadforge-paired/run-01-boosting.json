@@ -1,0 +1,420 @@
+{
+  "caveat": "Exploratory comparison on a previously inspected simulated holdout.",
+  "comparisons": {
+    "M4_day_30": {
+      "boosted_validation_precision": 0.2536764705882353,
+      "logistic_validation_precision": 0.22426470588235295,
+      "monthly_20_percent": {
+        "boosted_vs_logistic": {
+          "accounts": 1975,
+          "captured_difference": -27,
+          "eligible": 6500,
+          "model_K": 1306,
+          "model_positive_labels_captured": 369,
+          "model_precision_at_K": 0.28254211332312407,
+          "observed_result": "loses",
+          "positive_labels": 1418,
+          "precision_difference": -0.02067381316998468,
+          "precision_difference_95pct_account_cluster_interval": [
+            -0.04201262252864545,
+            0.0023350612314270835
+          ],
+          "rules_K": 1306,
+          "rules_positive_labels_captured": 396,
+          "rules_precision_at_K": 0.30321592649310875,
+          "uncertainty_method": "paired account-cluster bootstrap, conditional on frozen queues; no model refit"
+        },
+        "boosted_vs_rules": {
+          "accounts": 1975,
+          "captured_difference": -7,
+          "eligible": 6500,
+          "model_K": 1306,
+          "model_positive_labels_captured": 369,
+          "model_precision_at_K": 0.28254211332312407,
+          "observed_result": "loses",
+          "positive_labels": 1418,
+          "precision_difference": -0.0053598774885145195,
+          "precision_difference_95pct_account_cluster_interval": [
+            -0.03451789403745132,
+            0.021317833447842337
+          ],
+          "rules_K": 1306,
+          "rules_positive_labels_captured": 376,
+          "rules_precision_at_K": 0.2879019908116386,
+          "uncertainty_method": "paired account-cluster bootstrap, conditional on frozen queues; no model refit"
+        },
+        "logistic_vs_rules": {
+          "accounts": 1975,
+          "captured_difference": 20,
+          "eligible": 6500,
+          "model_K": 1306,
+          "model_positive_labels_captured": 396,
+          "model_precision_at_K": 0.30321592649310875,
+          "observed_result": "wins",
+          "positive_labels": 1418,
+          "precision_difference": 0.015313935681470159,
+          "precision_difference_95pct_account_cluster_interval": [
+            -0.014948275820404646,
+            0.0441809348405488
+          ],
+          "rules_K": 1306,
+          "rules_positive_labels_captured": 376,
+          "rules_precision_at_K": 0.2879019908116386,
+          "uncertainty_method": "paired account-cluster bootstrap, conditional on frozen queues; no model refit"
+        }
+      },
+      "selected_parameters": {
+        "max_iter": 150,
+        "max_leaf_nodes": 7
+      },
+      "train_to_validation": {
+        "first_score": "2024-08-28T00:00:00+00:00",
+        "last_label_maturity": "2024-07-28T00:00:00+00:00"
+      },
+      "validation_to_holdout": {
+        "first_score": "2025-01-30T00:00:00+00:00",
+        "last_label_maturity": "2024-12-25T00:00:00+00:00"
+      },
+      "validation_trials": [
+        {
+          "max_iter": 75,
+          "max_leaf_nodes": 7,
+          "validation_precision": 0.25
+        },
+        {
+          "max_iter": 150,
+          "max_leaf_nodes": 7,
+          "validation_precision": 0.2536764705882353
+        },
+        {
+          "max_iter": 75,
+          "max_leaf_nodes": 15,
+          "validation_precision": 0.23161764705882354
+        },
+        {
+          "max_iter": 150,
+          "max_leaf_nodes": 15,
+          "validation_precision": 0.23529411764705882
+        }
+      ]
+    },
+    "M5_day_14": {
+      "boosted_validation_precision": 0.2204724409448819,
+      "equal_monthly_slots": {
+        "boosted_vs_logistic": {
+          "accounts": 1949,
+          "captured_difference": 7,
+          "eligible": 6044,
+          "model_K": 1128,
+          "model_positive_labels_captured": 318,
+          "model_precision_at_K": 0.28191489361702127,
+          "observed_result": "wins",
+          "positive_labels": 1407,
+          "precision_difference": 0.0062056737588652156,
+          "precision_difference_95pct_account_cluster_interval": [
+            -0.018370542106437345,
+            0.028927581999038714
+          ],
+          "rules_K": 1128,
+          "rules_positive_labels_captured": 311,
+          "rules_precision_at_K": 0.27570921985815605,
+          "uncertainty_method": "paired account-cluster bootstrap, conditional on frozen queues; no model refit"
+        },
+        "boosted_vs_rules": {
+          "accounts": 1949,
+          "captured_difference": 7,
+          "eligible": 6044,
+          "model_K": 1128,
+          "model_positive_labels_captured": 318,
+          "model_precision_at_K": 0.28191489361702127,
+          "observed_result": "wins",
+          "positive_labels": 1407,
+          "precision_difference": 0.0062056737588652156,
+          "precision_difference_95pct_account_cluster_interval": [
+            -0.02647690678704539,
+            0.035621555577911364
+          ],
+          "rules_K": 1128,
+          "rules_positive_labels_captured": 311,
+          "rules_precision_at_K": 0.27570921985815605,
+          "uncertainty_method": "paired account-cluster bootstrap, conditional on frozen queues; no model refit"
+        },
+        "logistic_vs_rules": {
+          "accounts": 1949,
+          "captured_difference": 0,
+          "eligible": 6044,
+          "model_K": 1128,
+          "model_positive_labels_captured": 311,
+          "model_precision_at_K": 0.27570921985815605,
+          "observed_result": "ties",
+          "positive_labels": 1407,
+          "precision_difference": 0.0,
+          "precision_difference_95pct_account_cluster_interval": [
+            -0.03205587320807838,
+            0.03081666855038981
+          ],
+          "rules_K": 1128,
+          "rules_positive_labels_captured": 311,
+          "rules_precision_at_K": 0.27570921985815605,
+          "uncertainty_method": "paired account-cluster bootstrap, conditional on frozen queues; no model refit"
+        }
+      },
+      "logistic_validation_precision": 0.1968503937007874,
+      "monthly_20_percent": {
+        "boosted_vs_logistic": {
+          "accounts": 1949,
+          "captured_difference": 8,
+          "eligible": 6044,
+          "model_K": 1215,
+          "model_positive_labels_captured": 340,
+          "model_precision_at_K": 0.27983539094650206,
+          "observed_result": "wins",
+          "positive_labels": 1407,
+          "precision_difference": 0.006584362139917699,
+          "precision_difference_95pct_account_cluster_interval": [
+            -0.015890470111744003,
+            0.02800233132691384
+          ],
+          "rules_K": 1215,
+          "rules_positive_labels_captured": 332,
+          "rules_precision_at_K": 0.27325102880658436,
+          "uncertainty_method": "paired account-cluster bootstrap, conditional on frozen queues; no model refit"
+        },
+        "boosted_vs_rules": {
+          "accounts": 1949,
+          "captured_difference": 17,
+          "eligible": 6044,
+          "model_K": 1215,
+          "model_positive_labels_captured": 340,
+          "model_precision_at_K": 0.27983539094650206,
+          "observed_result": "wins",
+          "positive_labels": 1407,
+          "precision_difference": 0.013991769547325117,
+          "precision_difference_95pct_account_cluster_interval": [
+            -0.016488153020104663,
+            0.042964791760447804
+          ],
+          "rules_K": 1215,
+          "rules_positive_labels_captured": 323,
+          "rules_precision_at_K": 0.26584362139917694,
+          "uncertainty_method": "paired account-cluster bootstrap, conditional on frozen queues; no model refit"
+        },
+        "logistic_vs_rules": {
+          "accounts": 1949,
+          "captured_difference": 9,
+          "eligible": 6044,
+          "model_K": 1215,
+          "model_positive_labels_captured": 332,
+          "model_precision_at_K": 0.27325102880658436,
+          "observed_result": "wins",
+          "positive_labels": 1407,
+          "precision_difference": 0.007407407407407418,
+          "precision_difference_95pct_account_cluster_interval": [
+            -0.025180486302290007,
+            0.038149795455345116
+          ],
+          "rules_K": 1215,
+          "rules_positive_labels_captured": 323,
+          "rules_precision_at_K": 0.26584362139917694,
+          "uncertainty_method": "paired account-cluster bootstrap, conditional on frozen queues; no model refit"
+        }
+      },
+      "selected_parameters": {
+        "max_iter": 75,
+        "max_leaf_nodes": 7
+      },
+      "train_to_validation": {
+        "first_score": "2024-08-12T00:00:00+00:00",
+        "last_label_maturity": "2024-07-28T00:00:00+00:00"
+      },
+      "validation_to_holdout": {
+        "first_score": "2025-01-14T00:00:00+00:00",
+        "last_label_maturity": "2024-12-25T00:00:00+00:00"
+      },
+      "validation_trials": [
+        {
+          "max_iter": 75,
+          "max_leaf_nodes": 7,
+          "validation_precision": 0.2204724409448819
+        },
+        {
+          "max_iter": 150,
+          "max_leaf_nodes": 7,
+          "validation_precision": 0.20866141732283464
+        },
+        {
+          "max_iter": 75,
+          "max_leaf_nodes": 15,
+          "validation_precision": 0.2047244094488189
+        },
+        {
+          "max_iter": 150,
+          "max_leaf_nodes": 15,
+          "validation_precision": 0.20866141732283464
+        }
+      ]
+    },
+    "M5_day_30": {
+      "boosted_validation_precision": 0.2584745762711864,
+      "equal_monthly_slots": {
+        "boosted_vs_logistic": {
+          "accounts": 1925,
+          "captured_difference": -42,
+          "eligible": 5621,
+          "model_K": 1128,
+          "model_positive_labels_captured": 315,
+          "model_precision_at_K": 0.27925531914893614,
+          "observed_result": "loses",
+          "positive_labels": 1399,
+          "precision_difference": -0.037234042553191515,
+          "precision_difference_95pct_account_cluster_interval": [
+            -0.06084751782990716,
+            -0.012240176862438286
+          ],
+          "rules_K": 1128,
+          "rules_positive_labels_captured": 357,
+          "rules_precision_at_K": 0.31648936170212766,
+          "uncertainty_method": "paired account-cluster bootstrap, conditional on frozen queues; no model refit"
+        },
+        "boosted_vs_rules": {
+          "accounts": 1925,
+          "captured_difference": -29,
+          "eligible": 5621,
+          "model_K": 1128,
+          "model_positive_labels_captured": 315,
+          "model_precision_at_K": 0.27925531914893614,
+          "observed_result": "loses",
+          "positive_labels": 1399,
+          "precision_difference": -0.02570921985815605,
+          "precision_difference_95pct_account_cluster_interval": [
+            -0.05485886891572011,
+            0.008008127140940987
+          ],
+          "rules_K": 1128,
+          "rules_positive_labels_captured": 344,
+          "rules_precision_at_K": 0.3049645390070922,
+          "uncertainty_method": "paired account-cluster bootstrap, conditional on frozen queues; no model refit"
+        },
+        "logistic_vs_rules": {
+          "accounts": 1925,
+          "captured_difference": 13,
+          "eligible": 5621,
+          "model_K": 1128,
+          "model_positive_labels_captured": 357,
+          "model_precision_at_K": 0.31648936170212766,
+          "observed_result": "wins",
+          "positive_labels": 1399,
+          "precision_difference": 0.011524822695035464,
+          "precision_difference_95pct_account_cluster_interval": [
+            -0.019702745912969687,
+            0.04664099688718914
+          ],
+          "rules_K": 1128,
+          "rules_positive_labels_captured": 344,
+          "rules_precision_at_K": 0.3049645390070922,
+          "uncertainty_method": "paired account-cluster bootstrap, conditional on frozen queues; no model refit"
+        }
+      },
+      "logistic_validation_precision": 0.23728813559322035,
+      "monthly_20_percent": {
+        "boosted_vs_logistic": {
+          "accounts": 1925,
+          "captured_difference": -42,
+          "eligible": 5621,
+          "model_K": 1128,
+          "model_positive_labels_captured": 315,
+          "model_precision_at_K": 0.27925531914893614,
+          "observed_result": "loses",
+          "positive_labels": 1399,
+          "precision_difference": -0.037234042553191515,
+          "precision_difference_95pct_account_cluster_interval": [
+            -0.06084751782990716,
+            -0.012240176862438286
+          ],
+          "rules_K": 1128,
+          "rules_positive_labels_captured": 357,
+          "rules_precision_at_K": 0.31648936170212766,
+          "uncertainty_method": "paired account-cluster bootstrap, conditional on frozen queues; no model refit"
+        },
+        "boosted_vs_rules": {
+          "accounts": 1925,
+          "captured_difference": -29,
+          "eligible": 5621,
+          "model_K": 1128,
+          "model_positive_labels_captured": 315,
+          "model_precision_at_K": 0.27925531914893614,
+          "observed_result": "loses",
+          "positive_labels": 1399,
+          "precision_difference": -0.02570921985815605,
+          "precision_difference_95pct_account_cluster_interval": [
+            -0.05485886891572011,
+            0.008008127140940987
+          ],
+          "rules_K": 1128,
+          "rules_positive_labels_captured": 344,
+          "rules_precision_at_K": 0.3049645390070922,
+          "uncertainty_method": "paired account-cluster bootstrap, conditional on frozen queues; no model refit"
+        },
+        "logistic_vs_rules": {
+          "accounts": 1925,
+          "captured_difference": 13,
+          "eligible": 5621,
+          "model_K": 1128,
+          "model_positive_labels_captured": 357,
+          "model_precision_at_K": 0.31648936170212766,
+          "observed_result": "wins",
+          "positive_labels": 1399,
+          "precision_difference": 0.011524822695035464,
+          "precision_difference_95pct_account_cluster_interval": [
+            -0.019702745912969687,
+            0.04664099688718914
+          ],
+          "rules_K": 1128,
+          "rules_positive_labels_captured": 344,
+          "rules_precision_at_K": 0.3049645390070922,
+          "uncertainty_method": "paired account-cluster bootstrap, conditional on frozen queues; no model refit"
+        }
+      },
+      "selected_parameters": {
+        "max_iter": 75,
+        "max_leaf_nodes": 15
+      },
+      "train_to_validation": {
+        "first_score": "2024-08-28T00:00:00+00:00",
+        "last_label_maturity": "2024-07-28T00:00:00+00:00"
+      },
+      "validation_to_holdout": {
+        "first_score": "2025-01-30T00:00:00+00:00",
+        "last_label_maturity": "2024-12-25T00:00:00+00:00"
+      },
+      "validation_trials": [
+        {
+          "max_iter": 75,
+          "max_leaf_nodes": 7,
+          "validation_precision": 0.2457627118644068
+        },
+        {
+          "max_iter": 150,
+          "max_leaf_nodes": 7,
+          "validation_precision": 0.2457627118644068
+        },
+        {
+          "max_iter": 75,
+          "max_leaf_nodes": 15,
+          "validation_precision": 0.2584745762711864
+        },
+        {
+          "max_iter": 150,
+          "max_leaf_nodes": 15,
+          "validation_precision": 0.2457627118644068
+        }
+      ]
+    }
+  },
+  "run": 1,
+  "seeds": [
+    43,
+    44
+  ],
+  "source_report_sha256": "a07e909e990d6975d750b8de286f9a5675d802bb8b9c161909651ab4b583191f"
+}

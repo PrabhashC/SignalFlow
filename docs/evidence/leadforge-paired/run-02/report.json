@@ -1,0 +1,790 @@
+{
+  "day_30_outcome_reconciliation": {
+    "milestone_4_total_positives": 1358,
+    "milestone_5_future_positives": 1336,
+    "wins_by_scoring_excluded_by_milestone_5": 22
+  },
+  "day_30_protocols": {
+    "milestone_4": "All snapshot leads. A win by day 90, including wins at or before scoring, is positive.",
+    "milestone_5": "Only leads still open at scoring. A win strictly after scoring through day 90 is positive."
+  },
+  "day_30_train_to_validation": {
+    "first_score": "2024-08-28T00:00:00+00:00",
+    "last_label_maturity": "2024-07-28T00:00:00+00:00"
+  },
+  "day_30_validation_to_holdout": {
+    "first_score": "2025-01-30T00:00:00+00:00",
+    "last_label_maturity": "2024-12-25T00:00:00+00:00"
+  },
+  "development_bundle": {
+    "files": {
+      "tables/accounts.parquet": "144a07dc4e215e2002ae19100c12567162a2e06e4c4c35f058bdc771795256e5",
+      "tables/contacts.parquet": "c2936bc24c2f44efe2cade43ab2b0d6658174258e4735304f02208e92bc13957",
+      "tables/leads.parquet": "9aeb23e2b86ff71ab7cb3b053d2e326ad2ff65f22dea5dd134315e8177214f64",
+      "tables/sales_activities.parquet": "60da1397879d1b64087b6a2a1d3d7d5617dfc03510e695a551bcfbf43e6658b2",
+      "tables/sessions.parquet": "bcc7886b689bc8928d1e32be5692dadd93ae53552176566fcd80dafdc0247aba",
+      "tables/touches.parquet": "383e396d511d4c9b2bcf47b9b3128c1788112b9865357790d1ff0408457d1b77",
+      "terminal_events.parquet": "dbe11db8d1fc8e621940ef85a1478451e61d6324266e262a35a73da88c50ef47"
+    },
+    "origin": "2024-01-01T00:00:00+00:00",
+    "patched_calendar_sha256": "0d93f0f8bcf62e6460281333870aceca8e0431a9430be299753d94e56bbd945b",
+    "protocol_digest": "f45e07ecbec0a42f4cdf20d9fc1fcd9282d1a15c394e70a6aeea9334c9e16cf8",
+    "terminal_counts": {
+      "closed_lost": 1841,
+      "closed_won": 1274
+    }
+  },
+  "development_cohorts": {
+    "14": {
+      "train": {
+        "first_created": "2024-01-01T00:00:00+00:00",
+        "last_created": "2024-04-29T00:00:00+00:00",
+        "lead_identity_digest": "61a6285b37f393e84d062361d7a4decb7a5603890386fbf0550c80e68e12120f",
+        "leads": 2592
+      },
+      "validation": {
+        "first_created": "2024-07-29T00:00:00+00:00",
+        "last_created": "2024-09-26T00:00:00+00:00",
+        "lead_identity_digest": "343683d862e2196b72aab9b4aae56525eb026655466f71c9a04e795d9c712a89",
+        "leads": 1330
+      }
+    },
+    "30": {
+      "train": {
+        "first_created": "2024-01-01T00:00:00+00:00",
+        "last_created": "2024-04-29T00:00:00+00:00",
+        "lead_identity_digest": "61a6285b37f393e84d062361d7a4decb7a5603890386fbf0550c80e68e12120f",
+        "leads": 2592
+      },
+      "validation": {
+        "first_created": "2024-07-29T00:00:00+00:00",
+        "last_created": "2024-09-26T00:00:00+00:00",
+        "lead_identity_digest": "343683d862e2196b72aab9b4aae56525eb026655466f71c9a04e795d9c712a89",
+        "leads": 1330
+      }
+    }
+  },
+  "equal_monthly_slots": {
+    "2024-12": 3,
+    "2025-01": 98,
+    "2025-02": 84,
+    "2025-03": 95,
+    "2025-04": 105,
+    "2025-05": 97,
+    "2025-06": 90,
+    "2025-07": 96,
+    "2025-08": 98,
+    "2025-09": 93,
+    "2025-10": 91,
+    "2025-11": 92,
+    "2025-12": 89
+  },
+  "feature_cutoffs": {
+    "14": {
+      "events_excluded": {
+        "sales_activities": 69540,
+        "sessions": 11151,
+        "touches": 39923
+      },
+      "feature_allowlist": [
+        "industry",
+        "region",
+        "employee_band",
+        "estimated_revenue_band",
+        "process_maturity_band",
+        "role_function",
+        "seniority",
+        "buyer_role",
+        "lead_source",
+        "touches_30",
+        "inbound_touches_30",
+        "sessions_30",
+        "pricing_views_30",
+        "demo_views_30",
+        "activities_30",
+        "days_since_last_touch_30"
+      ],
+      "identity_issues": 0,
+      "snapshot_day": 14
+    },
+    "30": {
+      "events_excluded": {
+        "sales_activities": 52078,
+        "sessions": 5914,
+        "touches": 20677
+      },
+      "feature_allowlist": [
+        "industry",
+        "region",
+        "employee_band",
+        "estimated_revenue_band",
+        "process_maturity_band",
+        "role_function",
+        "seniority",
+        "buyer_role",
+        "lead_source",
+        "touches_30",
+        "inbound_touches_30",
+        "sessions_30",
+        "pricing_views_30",
+        "demo_views_30",
+        "activities_30",
+        "days_since_last_touch_30"
+      ],
+      "identity_issues": 0,
+      "snapshot_day": 30
+    }
+  },
+  "historical_milestone_4_seed_42": {
+    "account_overlap_test_with": {
+      "train": 565,
+      "validation": 213
+    },
+    "bundle_digest": "bc90a33ba375bb58ccc1c97360d47461730759957f92286858be0c903b7fc504",
+    "cohorts": [
+      {
+        "accounts": 46,
+        "captured_difference": -2,
+        "cohort": "2024-09",
+        "eligible": 49,
+        "model_K": 10,
+        "model_positive_labels_captured": 1,
+        "model_precision_at_K": 0.1,
+        "observed_result": "loses",
+        "positive_labels": 11,
+        "precision_difference": -0.19999999999999998,
+        "precision_difference_95pct_account_cluster_interval": [
+          -0.4786796536796537,
+          0.00916125541125535
+        ],
+        "rules_K": 10,
+        "rules_positive_labels_captured": 3,
+        "rules_precision_at_K": 0.3,
+        "uncertainty_method": "paired account-cluster bootstrap, conditional on frozen queues; no model refit"
+      },
+      {
+        "accounts": 361,
+        "captured_difference": 1,
+        "cohort": "2024-10",
+        "eligible": 432,
+        "model_K": 87,
+        "model_positive_labels_captured": 23,
+        "model_precision_at_K": 0.26436781609195403,
+        "observed_result": "wins",
+        "positive_labels": 88,
+        "precision_difference": 0.011494252873563204,
+        "precision_difference_95pct_account_cluster_interval": [
+          -0.09519374416433236,
+          0.12297523228324808
+        ],
+        "rules_K": 87,
+        "rules_positive_labels_captured": 22,
+        "rules_precision_at_K": 0.25287356321839083,
+        "uncertainty_method": "paired account-cluster bootstrap, conditional on frozen queues; no model refit"
+      },
+      {
+        "accounts": 373,
+        "captured_difference": 3,
+        "cohort": "2024-11",
+        "eligible": 450,
+        "model_K": 90,
+        "model_positive_labels_captured": 24,
+        "model_precision_at_K": 0.26666666666666666,
+        "observed_result": "wins",
+        "positive_labels": 102,
+        "precision_difference": 0.033333333333333326,
+        "precision_difference_95pct_account_cluster_interval": [
+          -0.06951118495494045,
+          0.13482427403985464
+        ],
+        "rules_K": 90,
+        "rules_positive_labels_captured": 21,
+        "rules_precision_at_K": 0.23333333333333334,
+        "uncertainty_method": "paired account-cluster bootstrap, conditional on frozen queues; no model refit"
+      },
+      {
+        "accounts": 330,
+        "captured_difference": 0,
+        "cohort": "2024-12",
+        "eligible": 396,
+        "model_K": 80,
+        "model_positive_labels_captured": 24,
+        "model_precision_at_K": 0.3,
+        "observed_result": "ties",
+        "positive_labels": 93,
+        "precision_difference": 0.0,
+        "precision_difference_95pct_account_cluster_interval": [
+          -0.12342393093335728,
+          0.13076954148010475
+        ],
+        "rules_K": 80,
+        "rules_positive_labels_captured": 24,
+        "rules_precision_at_K": 0.3,
+        "uncertainty_method": "paired account-cluster bootstrap, conditional on frozen queues; no model refit"
+      }
+    ],
+    "cutoff_checks": {
+      "events_excluded": {
+        "sales_activities": 0,
+        "sessions": 0,
+        "touches": 0
+      },
+      "feature_allowlist": [
+        "industry",
+        "region",
+        "employee_band",
+        "estimated_revenue_band",
+        "process_maturity_band",
+        "role_function",
+        "seniority",
+        "buyer_role",
+        "lead_source",
+        "touches_30",
+        "inbound_touches_30",
+        "sessions_30",
+        "pricing_views_30",
+        "demo_views_30",
+        "activities_30",
+        "days_since_last_touch_30"
+      ],
+      "identity_issues": 0,
+      "snapshot_day": 30
+    },
+    "eligibility_note": "Cannot reliably exclude already-closed leads; ranks the 90-day label, not future-only conversion after day 30",
+    "embargoed_rows": 1676,
+    "evidence": "simulated ranking and workflow evidence; no real conversion lift",
+    "limitations": [
+      "one derived seed/tier",
+      "no prospective pilot",
+      "shared accounts across dates; clustered interval and unseen-account sensitivity reported",
+      "conditional sampling interval excludes training/generator uncertainty",
+      "score is not a calibrated conversion probability"
+    ],
+    "model_version": "f91ac8d1149b6c5470ac9e869edae3e4612d70e7ce7a6ebca6e59c58ef95f5dc",
+    "overall": {
+      "accounts": 808,
+      "captured_difference": 2,
+      "eligible": 1327,
+      "model_K": 267,
+      "model_positive_labels_captured": 72,
+      "model_precision_at_K": 0.2696629213483146,
+      "observed_result": "wins",
+      "positive_labels": 294,
+      "precision_difference": 0.0074906367041198685,
+      "precision_difference_95pct_account_cluster_interval": [
+        -0.05031787265187775,
+        0.06732239202758326
+      ],
+      "rules_K": 267,
+      "rules_positive_labels_captured": 70,
+      "rules_precision_at_K": 0.26217228464419473,
+      "uncertainty_method": "paired account-cluster bootstrap, conditional on frozen queues; no model refit"
+    },
+    "run_id": "135f4f107c7e0bcfb418795cfd2aa853c433eb2703fdfaa6fe74b1d2ace25cac",
+    "split_counts": {
+      "test": 1327,
+      "train": 1617,
+      "validation": 380
+    },
+    "status_at_day30_available": false,
+    "task": "ranking the published 90-day conversion label in a LeadForge-derived simulation",
+    "test_first_score_at": "2024-10-27T00:00:00+00:00",
+    "train_labels_mature_at": "2024-07-28T00:00:00+00:00",
+    "unseen_account_sensitivity": {
+      "accounts": 185,
+      "captured_difference": 4,
+      "eligible": 296,
+      "model_K": 61,
+      "model_positive_labels_captured": 22,
+      "model_precision_at_K": 0.36065573770491804,
+      "observed_result": "wins",
+      "positive_labels": 68,
+      "precision_difference": 0.0655737704918033,
+      "precision_difference_95pct_account_cluster_interval": [
+        -0.05979006944683189,
+        0.19471484474411874
+      ],
+      "rules_K": 61,
+      "rules_positive_labels_captured": 18,
+      "rules_precision_at_K": 0.29508196721311475,
+      "uncertainty_method": "paired account-cluster bootstrap, conditional on frozen queues; no model refit"
+    },
+    "validation_first_score_at": "2024-07-29T00:00:00+00:00",
+    "validation_labels_mature_at": "2024-10-26T00:00:00+00:00"
+  },
+  "holdout_bundle": {
+    "files": {
+      "tables/accounts.parquet": "a97ba7eb540332021b9109e1d79a68f793eef6582e4f586ec0f3bde33e82ff3d",
+      "tables/contacts.parquet": "8c88b5997dea566d00df53f55932027303bb6efea104cb2f778687bb63e25edc",
+      "tables/leads.parquet": "af31b9c1c9525ebee62f17c5c4981b25151140604b2126cda55b03e285007f2b",
+      "tables/sales_activities.parquet": "ecd6c2ceebff3d44b0cfd1a68570d9b61f1204c7e9d463c5248cec6bedf29091",
+      "tables/sessions.parquet": "f1ceb498d38a8848501b605b2c6ddae431a1f0a8f245cc1d39057dac853fb37d",
+      "tables/touches.parquet": "97a6adf8f945e98a451ee655f76031370a26a8ad6f923d057481217f9ddb6baf",
+      "terminal_events.parquet": "96a8e3fe7228d4c4b8c8a25f22380abfa98a700b5c7b53e3c4abfae81ca1b044"
+    },
+    "origin": "2024-01-01T00:00:00+00:00",
+    "patched_calendar_sha256": "59d502fd3285dea8e83e8506762d2cb7bcd97f93c7ca7d914ee5b5668314bb2f",
+    "protocol_digest": "f45e07ecbec0a42f4cdf20d9fc1fcd9282d1a15c394e70a6aeea9334c9e16cf8",
+    "terminal_counts": {
+      "closed_lost": 2099,
+      "closed_won": 1358
+    }
+  },
+  "holdout_cohorts": {
+    "2024-12": 11,
+    "2025-01": 563,
+    "2025-02": 489,
+    "2025-03": 547,
+    "2025-04": 589,
+    "2025-05": 545,
+    "2025-06": 520,
+    "2025-07": 563,
+    "2025-08": 569,
+    "2025-09": 540,
+    "2025-10": 524,
+    "2025-11": 529,
+    "2025-12": 511
+  },
+  "holdout_lead_identity_digest": "214502b0c2420637233f8d735d2aae852e13a54e1d523566073d34e4b957a89d",
+  "interpretation": "Simulated policy comparisons and observed lead time. Causal impact requires a prospective pilot.",
+  "milestone_4_shared_population_rerun": {
+    "comparison": {
+      "accounts": 1935,
+      "captured_difference": 6,
+      "eligible": 6500,
+      "model_K": 1304,
+      "model_positive_labels_captured": 347,
+      "model_precision_at_K": 0.2661042944785276,
+      "observed_result": "wins",
+      "positive_labels": 1358,
+      "precision_difference": 0.00460122699386506,
+      "precision_difference_95pct_account_cluster_interval": [
+        -0.02133747793150923,
+        0.03015523174025219
+      ],
+      "rules_K": 1304,
+      "rules_positive_labels_captured": 341,
+      "rules_precision_at_K": 0.26150306748466257,
+      "uncertainty_method": "paired account-cluster bootstrap, conditional on frozen queues; no model refit"
+    },
+    "monthly_slots": {
+      "2024-12": 3,
+      "2025-01": 113,
+      "2025-02": 98,
+      "2025-03": 110,
+      "2025-04": 118,
+      "2025-05": 109,
+      "2025-06": 104,
+      "2025-07": 113,
+      "2025-08": 114,
+      "2025-09": 108,
+      "2025-10": 105,
+      "2025-11": 106,
+      "2025-12": 103
+    },
+    "selected_C": 1.0,
+    "train_positive_labels": 558,
+    "validation_positive_labels": 279,
+    "validation_precision": 0.26865671641791045
+  },
+  "milestone_5": {
+    "14": {
+      "equal_monthly_slots": {
+        "accounts": 1900,
+        "captured_difference": 36,
+        "eligible": 6063,
+        "model_K": 1131,
+        "model_days_from_score_to_conversion": {
+          "mean": 49.24193548387097,
+          "median": 50.5,
+          "n": 310
+        },
+        "model_positive_labels_captured": 310,
+        "model_precision_at_K": 0.27409372236958446,
+        "observed_result": "wins",
+        "positive_labels": 1354,
+        "precision_difference": 0.03183023872679047,
+        "precision_difference_95pct_account_cluster_interval": [
+          0.003282219120414273,
+          0.060730827261387184
+        ],
+        "rules_K": 1131,
+        "rules_days_from_score_to_conversion": {
+          "mean": 47.37591240875913,
+          "median": 47.0,
+          "n": 274
+        },
+        "rules_positive_labels_captured": 274,
+        "rules_precision_at_K": 0.242263483642794,
+        "uncertainty_method": "paired account-cluster bootstrap, conditional on frozen queues; no model refit"
+      },
+      "frozen": {
+        "capacities": [
+          {
+            "accounts": 1900,
+            "capacity": 0.1,
+            "captured_difference": 20,
+            "eligible": 6063,
+            "model_K": 612,
+            "model_days_from_score_to_conversion": {
+              "mean": 49.21052631578947,
+              "median": 50.0,
+              "n": 171
+            },
+            "model_positive_labels_captured": 171,
+            "model_precision_at_K": 0.27941176470588236,
+            "observed_result": "wins",
+            "positive_labels": 1354,
+            "precision_difference": 0.0326797385620915,
+            "precision_difference_95pct_account_cluster_interval": [
+              -0.006506535436935265,
+              0.07228733551091612
+            ],
+            "rules_K": 612,
+            "rules_days_from_score_to_conversion": {
+              "mean": 46.47019867549669,
+              "median": 46.0,
+              "n": 151
+            },
+            "rules_positive_labels_captured": 151,
+            "rules_precision_at_K": 0.24673202614379086,
+            "uncertainty_method": "paired account-cluster bootstrap, conditional on frozen queues; no model refit"
+          },
+          {
+            "accounts": 1900,
+            "capacity": 0.2,
+            "captured_difference": 39,
+            "eligible": 6063,
+            "model_K": 1218,
+            "model_days_from_score_to_conversion": {
+              "mean": 48.79819277108434,
+              "median": 49.5,
+              "n": 332
+            },
+            "model_positive_labels_captured": 332,
+            "model_precision_at_K": 0.27257799671592775,
+            "observed_result": "wins",
+            "positive_labels": 1354,
+            "precision_difference": 0.032019704433497526,
+            "precision_difference_95pct_account_cluster_interval": [
+              0.005036558354282185,
+              0.059222205265438914
+            ],
+            "rules_K": 1218,
+            "rules_days_from_score_to_conversion": {
+              "mean": 47.334470989761094,
+              "median": 47.0,
+              "n": 293
+            },
+            "rules_positive_labels_captured": 293,
+            "rules_precision_at_K": 0.24055829228243022,
+            "uncertainty_method": "paired account-cluster bootstrap, conditional on frozen queues; no model refit"
+          },
+          {
+            "accounts": 1900,
+            "capacity": 0.3,
+            "captured_difference": 51,
+            "eligible": 6063,
+            "model_K": 1826,
+            "model_days_from_score_to_conversion": {
+              "mean": 50.075630252100844,
+              "median": 51.0,
+              "n": 476
+            },
+            "model_positive_labels_captured": 476,
+            "model_precision_at_K": 0.2606790799561884,
+            "observed_result": "wins",
+            "positive_labels": 1354,
+            "precision_difference": 0.02792990142387733,
+            "precision_difference_95pct_account_cluster_interval": [
+              0.005298524182702479,
+              0.049687258730350035
+            ],
+            "rules_K": 1826,
+            "rules_days_from_score_to_conversion": {
+              "mean": 48.92235294117647,
+              "median": 50.0,
+              "n": 425
+            },
+            "rules_positive_labels_captured": 425,
+            "rules_precision_at_K": 0.23274917853231106,
+            "uncertainty_method": "paired account-cluster bootstrap, conditional on frozen queues; no model refit"
+          }
+        ],
+        "cutoff_checks": {
+          "events_excluded": {
+            "sales_activities": 69540,
+            "sessions": 11151,
+            "touches": 39923
+          },
+          "feature_allowlist": [
+            "industry",
+            "region",
+            "employee_band",
+            "estimated_revenue_band",
+            "process_maturity_band",
+            "role_function",
+            "seniority",
+            "buyer_role",
+            "lead_source",
+            "touches_30",
+            "inbound_touches_30",
+            "sessions_30",
+            "pricing_views_30",
+            "demo_views_30",
+            "activities_30",
+            "days_since_last_touch_30"
+          ],
+          "identity_issues": 0,
+          "snapshot_day": 14
+        },
+        "eligible": 6063,
+        "eligible_accounts": 1900,
+        "eligible_cohorts": {
+          "2024-12": 11,
+          "2025-01": 524,
+          "2025-02": 460,
+          "2025-03": 512,
+          "2025-04": 563,
+          "2025-05": 507,
+          "2025-06": 488,
+          "2025-07": 518,
+          "2025-08": 527,
+          "2025-09": 495,
+          "2025-10": 488,
+          "2025-11": 489,
+          "2025-12": 481
+        },
+        "eligible_conversion_rate": 0.22332178789378196,
+        "pool": {
+          "excluded_closed_lost": 433,
+          "excluded_closed_won": 4,
+          "total": 6500
+        },
+        "validation_to_holdout": {
+          "first_score": "2025-01-14T00:00:00+00:00",
+          "last_label_maturity": "2024-12-25T00:00:00+00:00"
+        }
+      }
+    },
+    "30": {
+      "equal_monthly_slots": {
+        "accounts": 1870,
+        "captured_difference": 21,
+        "eligible": 5630,
+        "model_K": 1131,
+        "model_days_from_score_to_conversion": {
+          "mean": 33.857142857142854,
+          "median": 34.5,
+          "n": 322
+        },
+        "model_positive_labels_captured": 322,
+        "model_precision_at_K": 0.28470380194518125,
+        "observed_result": "wins",
+        "positive_labels": 1336,
+        "precision_difference": 0.018567639257294433,
+        "precision_difference_95pct_account_cluster_interval": [
+          -0.010371960236167214,
+          0.046573316259165796
+        ],
+        "rules_K": 1131,
+        "rules_days_from_score_to_conversion": {
+          "mean": 34.39202657807309,
+          "median": 35.0,
+          "n": 301
+        },
+        "rules_positive_labels_captured": 301,
+        "rules_precision_at_K": 0.2661361626878868,
+        "uncertainty_method": "paired account-cluster bootstrap, conditional on frozen queues; no model refit"
+      },
+      "frozen": {
+        "capacities": [
+          {
+            "accounts": 1870,
+            "capacity": 0.1,
+            "captured_difference": 7,
+            "eligible": 5630,
+            "model_K": 569,
+            "model_days_from_score_to_conversion": {
+              "mean": 34.716763005780344,
+              "median": 35.0,
+              "n": 173
+            },
+            "model_positive_labels_captured": 173,
+            "model_precision_at_K": 0.30404217926186294,
+            "observed_result": "wins",
+            "positive_labels": 1336,
+            "precision_difference": 0.012302284710017597,
+            "precision_difference_95pct_account_cluster_interval": [
+              -0.0327932437758764,
+              0.05770859237491663
+            ],
+            "rules_K": 569,
+            "rules_days_from_score_to_conversion": {
+              "mean": 34.43975903614458,
+              "median": 36.0,
+              "n": 166
+            },
+            "rules_positive_labels_captured": 166,
+            "rules_precision_at_K": 0.29173989455184535,
+            "uncertainty_method": "paired account-cluster bootstrap, conditional on frozen queues; no model refit"
+          },
+          {
+            "accounts": 1870,
+            "capacity": 0.2,
+            "captured_difference": 21,
+            "eligible": 5630,
+            "model_K": 1131,
+            "model_days_from_score_to_conversion": {
+              "mean": 33.857142857142854,
+              "median": 34.5,
+              "n": 322
+            },
+            "model_positive_labels_captured": 322,
+            "model_precision_at_K": 0.28470380194518125,
+            "observed_result": "wins",
+            "positive_labels": 1336,
+            "precision_difference": 0.018567639257294433,
+            "precision_difference_95pct_account_cluster_interval": [
+              -0.010371960236167214,
+              0.046573316259165796
+            ],
+            "rules_K": 1131,
+            "rules_days_from_score_to_conversion": {
+              "mean": 34.39202657807309,
+              "median": 35.0,
+              "n": 301
+            },
+            "rules_positive_labels_captured": 301,
+            "rules_precision_at_K": 0.2661361626878868,
+            "uncertainty_method": "paired account-cluster bootstrap, conditional on frozen queues; no model refit"
+          },
+          {
+            "accounts": 1870,
+            "capacity": 0.3,
+            "captured_difference": 20,
+            "eligible": 5630,
+            "model_K": 1694,
+            "model_days_from_score_to_conversion": {
+              "mean": 34.48172043010753,
+              "median": 35.0,
+              "n": 465
+            },
+            "model_positive_labels_captured": 465,
+            "model_precision_at_K": 0.2744982290436836,
+            "observed_result": "wins",
+            "positive_labels": 1336,
+            "precision_difference": 0.011806375442739103,
+            "precision_difference_95pct_account_cluster_interval": [
+              -0.009885380119612926,
+              0.03506242427122186
+            ],
+            "rules_K": 1694,
+            "rules_days_from_score_to_conversion": {
+              "mean": 34.10786516853933,
+              "median": 35.0,
+              "n": 445
+            },
+            "rules_positive_labels_captured": 445,
+            "rules_precision_at_K": 0.2626918536009445,
+            "uncertainty_method": "paired account-cluster bootstrap, conditional on frozen queues; no model refit"
+          }
+        ],
+        "cutoff_checks": {
+          "events_excluded": {
+            "sales_activities": 52078,
+            "sessions": 5914,
+            "touches": 20677
+          },
+          "feature_allowlist": [
+            "industry",
+            "region",
+            "employee_band",
+            "estimated_revenue_band",
+            "process_maturity_band",
+            "role_function",
+            "seniority",
+            "buyer_role",
+            "lead_source",
+            "touches_30",
+            "inbound_touches_30",
+            "sessions_30",
+            "pricing_views_30",
+            "demo_views_30",
+            "activities_30",
+            "days_since_last_touch_30"
+          ],
+          "identity_issues": 0,
+          "snapshot_day": 30
+        },
+        "eligible": 5630,
+        "eligible_accounts": 1870,
+        "eligible_cohorts": {
+          "2024-12": 11,
+          "2025-01": 489,
+          "2025-02": 418,
+          "2025-03": 475,
+          "2025-04": 523,
+          "2025-05": 484,
+          "2025-06": 446,
+          "2025-07": 480,
+          "2025-08": 489,
+          "2025-09": 463,
+          "2025-10": 452,
+          "2025-11": 458,
+          "2025-12": 442
+        },
+        "eligible_conversion_rate": 0.23730017761989342,
+        "pool": {
+          "excluded_closed_lost": 848,
+          "excluded_closed_won": 22,
+          "total": 6500
+        },
+        "validation_to_holdout": {
+          "first_score": "2025-01-30T00:00:00+00:00",
+          "last_label_maturity": "2024-12-25T00:00:00+00:00"
+        }
+      }
+    }
+  },
+  "milestone_5_monthly_slots_at_20_percent": {
+    "14": {
+      "2024-12": 3,
+      "2025-01": 105,
+      "2025-02": 92,
+      "2025-03": 103,
+      "2025-04": 113,
+      "2025-05": 102,
+      "2025-06": 98,
+      "2025-07": 104,
+      "2025-08": 106,
+      "2025-09": 99,
+      "2025-10": 98,
+      "2025-11": 98,
+      "2025-12": 97
+    },
+    "30": {
+      "2024-12": 3,
+      "2025-01": 98,
+      "2025-02": 84,
+      "2025-03": 95,
+      "2025-04": 105,
+      "2025-05": 97,
+      "2025-06": 90,
+      "2025-07": 96,
+      "2025-08": 98,
+      "2025-09": 93,
+      "2025-10": 91,
+      "2025-11": 92,
+      "2025-12": 89
+    }
+  },
+  "source_files": {
+    "artifacts/leadforge-paired/run-02/timing-protocol.json": "59ed764ed20f406f34cdf48dcd46441a92b20d3cac43ac565d358afcca92e0a7",
+    "artifacts/leadforge-paired/run-02/timing/freeze.json": "383e0b3c7ee9232bc1e9ee27bd9d84f98481ab2b11e682f1628a232a89d4f130",
+    "artifacts/leadforge-paired/run-02/timing/report.json": "437210679e7d025999182786a23c1f68b83223584c18bf03929e4b2c3b94cb84",
+    "artifacts/leadforge/135f4f107c7e0bcfb418795cfd2aa853c433eb2703fdfaa6fe74b1d2ace25cac/freeze.json": "92210599a2ebf7a4f18052af0f0a21b9776846b91e2d0dd7334a105568f91aaa",
+    "artifacts/leadforge/135f4f107c7e0bcfb418795cfd2aa853c433eb2703fdfaa6fe74b1d2ace25cac/report.json": "f9205afa35d339bae1d71c5933e1675215a6323ef1b37d140b8b2dab4efb1a74",
+    "config/leadforge_protocol.json": "c9a7238501d277dc74d4462b454f1dc010475f79b0e3793cac491867bcfafed3"
+  }
+}

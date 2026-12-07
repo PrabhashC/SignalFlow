@@ -1,0 +1,89 @@
+{
+  "development_seed": 57,
+  "eligibility": {
+    "closed_lost_between_cutoffs": 404,
+    "closed_won_between_cutoffs": 19,
+    "milestone_4_day_30": 6500,
+    "milestone_5_day_14": 6013,
+    "milestone_5_day_30": 5590
+  },
+  "holdout_seed": 58,
+  "milestone_4_day_30_at_20_percent": {
+    "captured_difference": -10,
+    "model_positive_labels_captured": 334,
+    "model_precision_at_K": 0.25593869731800767,
+    "observed_result": "loses",
+    "precision_difference": -0.007662835249042155,
+    "precision_difference_95pct_account_cluster_interval": [
+      -0.03036093002884619,
+      0.012254524605962228
+    ],
+    "rules_positive_labels_captured": 344,
+    "rules_precision_at_K": 0.2636015325670498,
+    "slots_per_queue": 1305
+  },
+  "milestone_5": {
+    "14": {
+      "at_20_percent": {
+        "captured_difference": 11,
+        "model_positive_labels_captured": 286,
+        "model_precision_at_K": 0.2367549668874172,
+        "observed_result": "wins",
+        "precision_difference": 0.009105960264900653,
+        "precision_difference_95pct_account_cluster_interval": [
+          -0.013834022274369341,
+          0.032617008460021676
+        ],
+        "rules_positive_labels_captured": 275,
+        "rules_precision_at_K": 0.22764900662251655,
+        "slots_per_queue": 1208
+      },
+      "at_equal_monthly_slots": {
+        "captured_difference": 13,
+        "model_positive_labels_captured": 268,
+        "model_precision_at_K": 0.23864648263579696,
+        "observed_result": "wins",
+        "precision_difference": 0.011576135351736405,
+        "precision_difference_95pct_account_cluster_interval": [
+          -0.014601337457435871,
+          0.035809012819051265
+        ],
+        "rules_positive_labels_captured": 255,
+        "rules_precision_at_K": 0.22707034728406056,
+        "slots_per_queue": 1123
+      }
+    },
+    "30": {
+      "at_20_percent": {
+        "captured_difference": -7,
+        "model_positive_labels_captured": 299,
+        "model_precision_at_K": 0.26625111308993765,
+        "observed_result": "loses",
+        "precision_difference": -0.006233303650934996,
+        "precision_difference_95pct_account_cluster_interval": [
+          -0.02861976602621972,
+          0.016098744028823473
+        ],
+        "rules_positive_labels_captured": 306,
+        "rules_precision_at_K": 0.27248441674087265,
+        "slots_per_queue": 1123
+      },
+      "at_equal_monthly_slots": {
+        "captured_difference": -7,
+        "model_positive_labels_captured": 299,
+        "model_precision_at_K": 0.26625111308993765,
+        "observed_result": "loses",
+        "precision_difference": -0.006233303650934996,
+        "precision_difference_95pct_account_cluster_interval": [
+          -0.02861976602621972,
+          0.016098744028823473
+        ],
+        "rules_positive_labels_captured": 306,
+        "rules_precision_at_K": 0.27248441674087265,
+        "slots_per_queue": 1123
+      }
+    }
+  },
+  "run": 8,
+  "validation_selected_day": 30
+}

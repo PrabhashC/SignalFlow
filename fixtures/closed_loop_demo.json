@@ -1,0 +1,25 @@
+{
+  "dataset": "leadforge-timing-v1-run-01",
+  "dataset_fingerprint": "f312541d0d62858b260a8715ae02c59af589e273506739e54eb45b1780b05fae",
+  "cohort": "2024-12",
+  "day": 30,
+  "budget": "20%",
+  "leads_by_model_rank": [
+    "holdout:lead_003477",
+    "holdout:lead_004622",
+    "holdout:lead_006044"
+  ],
+  "expected_counts": {
+    "review_decisions": 3,
+    "proposals": 2,
+    "pending_disposition": 0,
+    "handoffs": 1,
+    "queued_handoffs": 1,
+    "missing_delivery_receipt": 0,
+    "incomplete_delivered_tasks": 0,
+    "delivered_tasks_without_feedback": 0,
+    "retry_events": 1,
+    "overdue_events": 0,
+    "feedback_observations": 2
+  }
+}

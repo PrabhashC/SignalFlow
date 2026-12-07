@@ -1,0 +1,129 @@
+{
+  "benchmark_report_sha256": {
+    "leadforge-paired/run-01/report.json": "a07e909e990d6975d750b8de286f9a5675d802bb8b9c161909651ab4b583191f",
+    "leadforge-paired/run-01/reporting-row.json": "edbf3981d865b2f4defea0f01ec1e556d605199dc65a1872e7e74d1fdbcc4d9c",
+    "leadforge-paired/run-02/report.json": "3ce2c611f74eca9a2347b3b823ca654fa67fa269740bc9a967b4a2183cdb6c0b",
+    "leadforge-paired/run-02/reporting-row.json": "cd260a3447259740e5b4855339109bdf41361ba9e49227d19a820e2bd232a95d",
+    "leadforge-paired/run-03/report.json": "c2dc91a1d73ff0d26dbf002817969128dd4b5841c56574cb85f3414a4190a556",
+    "leadforge-paired/run-03/reporting-row.json": "7844d7919efe5f704268c44dbc754c97304e9dec5f4f39ac1df5852bdf1a99c8",
+    "leadforge-paired/run-04/report.json": "12a0bf62a9c019628af21182dc2e76a85f98acc87a497e27b1a5e4c71d56f396",
+    "leadforge-paired/run-04/reporting-row.json": "63b8a363be93330ce80d267840bfcd473b18250c45cce22dbec3fd5afe15297d",
+    "leadforge-paired/run-05/report.json": "ba0e7dab5e594b7bf809528871f06b539d0b58a663bfd676e20917f85339eaf7",
+    "leadforge-paired/run-05/reporting-row.json": "b8b1f6e8e68a5e9643a969a8e2e59a055f4f1f39dfdc32238c902529c724c0ed",
+    "leadforge-paired/run-06/report.json": "ef0cc44fb94c57e101a7680dd941b3e4a12270e1fcbb2cf36a86ef2ebcf45dc6",
+    "leadforge-paired/run-06/reporting-row.json": "48713e3ec0a80c9797bf813582230a8cdfe9677af077996f9514709e8de83c86",
+    "leadforge-paired/run-07/report.json": "43ef4b0a48ac11c8c319af2e0807a7d86f5dd2d2aa28ce31ed9859f12068dc95",
+    "leadforge-paired/run-07/reporting-row.json": "818798ba40481b0b38e0db9987f39c4566bedb220cc4a24305d6f916ed088a84",
+    "leadforge-paired/run-08/report.json": "11057b64046472efdbeb3fd8a27ea228e2643fbee9871bb87eea0d3e46ef6e29",
+    "leadforge-paired/run-08/reporting-row.json": "a833f269974ab8d1cf8301604656c68988d8806056de6fdec4e3dd590bac5c07",
+    "leadforge-paired/summary.json": "70256f84ae0272fc3deb9a3ffe9ef945abeac7a57cd1c8de13168a8e93732e28",
+    "leadforge-timing/v1/report.json": "0dd6e6f1fc548f4b9f6d842bd0c5a8a019e283a9309a8304a1be8eb85c85847c",
+    "leadforge/135f4f107c7e0bcfb418795cfd2aa853c433eb2703fdfaa6fe74b1d2ace25cac/report.json": "f9205afa35d339bae1d71c5933e1675215a6323ef1b37d140b8b2dab4efb1a74"
+  },
+  "clean_setup": {
+    "description": "Fresh source copy, locked offline installation from a populated uv cache, separate local PostgreSQL state.",
+    "optional_adapters_exercised": [],
+    "test_results": {
+      "passed": 90,
+      "warnings": 1
+    },
+    "verified": [
+      "native API, worker, PostgreSQL and Streamlit readiness",
+      "standard intake and mock recovery demos",
+      "pinned benchmark regeneration",
+      "closed-loop fixture"
+    ]
+  },
+  "closed_loop_measurement": {
+    "command": "/usr/bin/time -l .venv/bin/python scripts/run_closed_loop_demo.py",
+    "elapsed_seconds": 2.84,
+    "environment": "macOS arm64",
+    "external_provider_calls": 0,
+    "maximum_resident_set_bytes": 345276416,
+    "scope": "Includes creating and tearing down the disposable database. Excludes setup and benchmark generation.",
+    "workflow": {
+      "approval_to_receipt_seconds": {
+        "handoffs": 1,
+        "median": 0.137222,
+        "observed": 1
+      },
+      "counts": {
+        "delivered_tasks_without_feedback": 0,
+        "feedback_observations": 2,
+        "handoffs": 1,
+        "incomplete_delivered_tasks": 0,
+        "missing_delivery_receipt": 0,
+        "overdue_events": 0,
+        "pending_disposition": 0,
+        "proposals": 2,
+        "queued_handoffs": 1,
+        "retry_events": 1,
+        "review_decisions": 3
+      },
+      "evidence": "Local operator and mock CRM activity",
+      "rates": {
+        "approval": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "completion": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "delivery": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "duplicate_prevention": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "override": {
+          "denominator": 3,
+          "numerator": 1
+        },
+        "retry": {
+          "denominator": 1,
+          "numerator": 1
+        }
+      },
+      "source_ids": {
+        "disposition_ids": [
+          1,
+          2
+        ],
+        "feedback_ids": [
+          "39890241-0650-435c-a614-c66f1e40c2d9",
+          "99a1b618-0dd8-41f2-8d19-b49147032635"
+        ],
+        "handoff_workflow_ids": [
+          "44539cb9-237a-49d0-968f-bc28e004abd1"
+        ],
+        "proposal_ids": [
+          1,
+          2
+        ],
+        "review_ids": [
+          1,
+          2,
+          3
+        ],
+        "workflow_audit_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "window": {
+        "from": "2026-11-30T23:09:04.327082+00:00",
+        "through": "2026-12-07T23:09:04.327082+00:00",
+        "timezone": "UTC"
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "selection": "Consecutive unused integer seeds assigned in order before running replications.",
+  "runs": {
+    "1": [43, 44],
+    "2": [45, 46],
+    "3": [47, 48],
+    "4": [49, 50],
+    "5": [51, 52],
+    "6": [53, 54],
+    "7": [55, 56],
+    "8": [57, 58]
+  }
+}

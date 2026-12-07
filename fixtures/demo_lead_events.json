@@ -1,0 +1,21 @@
+[
+  {
+    "source": "demo_web_form", "external_event_id": "lead-demo-001",
+    "company": {"name": "Northstar Fabrication", "domain": "northstar.example"},
+    "contact": {"name": "Morgan Lee", "email": "morgan@northstar.example"},
+    "interest": "industrial automation consulting", "country": "US",
+    "submitted_at": "2026-11-15T12:00:00Z"
+  },
+  {
+    "source": "demo_web_form", "external_event_id": "lead-demo-retry",
+    "company": {"name": "Harbor Logistics", "domain": "harbor.example"},
+    "contact": {"name": "Jamie Reed", "email": "jamie@harbor.example"},
+    "interest": "logistics consulting", "country": "US",
+    "submitted_at": "2026-11-15T12:00:00Z", "demo_failure": "transient_once"
+  },
+  {
+    "source": "demo_web_form", "external_event_id": "lead-demo-review",
+    "company": {"name": "Unverified Demo Company"},
+    "interest": "consulting", "submitted_at": "2026-11-15T12:00:00Z"
+  }
+]
